@@ -1,1 +1,1 @@
-404
+GET /api/demo-error -> HTTP 404

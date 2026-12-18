@@ -193,10 +193,15 @@ and 500 responses for 5 minutes, then disables the endpoint even when interrupte
 The endpoint is disabled by default and changes no database data. Allow at least
 one 15-second scrape and the configured 2-minute pending duration to observe
 Pending/Firing; the 5-minute rolling query may take longer to settle. The
-controlled run was verified to enter the active/firing state, captured in
-[evidence/grafana-alert-state.json](evidence/grafana-alert-state.json). After the
-run, the demo switch was confirmed false and `/api/demo-error` returned 404. The
-alert can remain active until the generated errors age out of its 5-minute window.
+the controlled run produced real 500 responses and crossed the configured
+threshold. The Grafana rule details and firing condition are captured in
+[evidence/grafana-alert-firing.png](evidence/grafana-alert-firing.png), with the
+rule configuration in
+[evidence/grafana-alert-configuration.png](evidence/grafana-alert-configuration.png).
+The dashboard screenshot
+[evidence/grafana-dashboard-panels.png](evidence/grafana-dashboard-panels.png)
+shows live data in all four panels, including the 500-status series. After the
+run, the demo switch is disabled and `/api/demo-error` returns 404.
 
 ## Verification and evidence
 
@@ -209,19 +214,24 @@ kubectl get pods,services -n monitoring -o wide
 ```
 
 `scripts/verify.sh` saves real command/API responses under `evidence/`; the
-Kubernetes resource status, PVC, Prometheus targets and all three PromQL API
-responses were captured during this run. A genuine storefront screenshot was
-saved as [evidence/bookstore-home.png](evidence/bookstore-home.png), and the
-target page as [evidence/prometheus-targets.png](evidence/prometheus-targets.png).
-Screenshots for the three executed PromQL queries are
-[query 1](evidence/promql-query-1.png), [query 2](evidence/promql-query-2.png),
-and [query 3](evidence/promql-query-3.png).
-The published image tag manifests, including supported architectures, are
-[backend](evidence/dockerhub-backend-v1.json) and
-[frontend](evidence/dockerhub-frontend-v1.json). The provisioned dashboard and alert API responses are
-[here](evidence/grafana-dashboard-api.json) and
-[here](evidence/grafana-alert-rules.json). A Grafana dashboard/alert screenshot
-still needs to be captured after login.
+Kubernetes resource status, PVC, Prometheus targets and PromQL responses are
+included. A genuine storefront screenshot is
+[evidence/bookstore-home.png](evidence/bookstore-home.png), and the target page
+is [evidence/prometheus-targets.png](evidence/prometheus-targets.png).
+Screenshots for the three PromQL queries are
+[query 1](evidence/promql-query-1.png),
+[query 2](evidence/promql-query-2.png), and
+[query 3](evidence/promql-query-3.png). The four Grafana dashboard query
+responses are [panel 1](evidence/grafana-panel-1-query.json),
+[panel 2](evidence/grafana-panel-2-query.json),
+[panel 3](evidence/grafana-panel-3-query.json), and
+[panel 4](evidence/grafana-panel-4-query.json). Grafana UI evidence includes
+the [four populated dashboard panels](evidence/grafana-dashboard-panels.png),
+[alert configuration](evidence/grafana-alert-configuration.png), and
+[firing condition](evidence/grafana-alert-firing.png). Provisioned dashboard
+and alert API responses are [here](evidence/grafana-dashboard-api.json) and
+[here](evidence/grafana-alert-rules.json). The criterion-by-criterion audit and
+verification limitations are in [final-summary.md](final-summary.md).
 
 ## Submission checklist
 
@@ -232,8 +242,9 @@ still needs to be captured after login.
 | Kubernetes workloads, services, PVC, probes and limits | PASS: Kind workloads Ready with public application images; PVC Bound |
 | Prometheus backend and cAdvisor scraping | PASS: backend, kube-state-metrics and cAdvisor targets UP |
 | Grafana dashboard and managed alert | PASS: four-panel dashboard and managed rule provisioned; controlled firing verified |
-| Genuine evidence/screenshots | PASS: CLI/API outputs, Prometheus query screenshots and bookstore screenshot saved; Grafana screenshots remain |
+| Genuine evidence/screenshots | PASS: CLI/API outputs, PromQL screenshots, storefront, populated Grafana panels and alert UI evidence saved |
 | Student name and roll number | PASS: included above |
-| Push to fork and open PR | PASS: branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) opened against instructor `main` |
+| Push to fork and existing PR | PASS: submission branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) updated without creating or merging a PR |
 
-Only the Grafana dashboard/alert screenshot remains as manual visual evidence.
+PostgreSQL uses a Bound PVC; a deliberate delete-and-recreate persistence test
+was not performed. The demo order endpoint is intentionally non-persistent.

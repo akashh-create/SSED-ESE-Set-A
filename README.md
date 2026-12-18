@@ -10,7 +10,7 @@ SSED (AI316B) Kubernetes deployment and monitoring exercise.
 | Docker Hub username | `akash` |
 | GitHub fork | https://github.com/akashh-create/SSED-ESE-Set-A |
 | Instructor repository | https://github.com/atindeRR/SSED-ESE-Set-A |
-| Pull request | Pending push and creation |
+| Pull request | [atindeRR/SSED-ESE-Set-A#186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) |
 
 ## Architecture
 
@@ -234,8 +234,8 @@ still needs to be captured after login.
 | Grafana dashboard and managed alert | PASS: four-panel dashboard and managed rule provisioned; controlled firing verified |
 | Genuine evidence/screenshots | PASS: CLI/API outputs, Prometheus query screenshots and bookstore screenshot saved; Grafana screenshots remain |
 | Student name and roll number | PASS: included above |
-| Push to fork and open PR | Manual action: push changes and create PR to instructor repository |
+| Push to fork and open PR | PASS: branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) opened against instructor `main` |
 
 The running Kind cluster currently uses local-only images, not the public Docker
-Hub tags. Registry publication, deployment verification with public images, push
-and PR creation remain outstanding.
+Hub tags. Registry publication and deployment verification with public images
+remain outstanding.

@@ -228,7 +228,7 @@ still needs to be captured after login.
 | Requirement | Status at repository preparation |
 |---|---|
 | Dockerfiles, Nginx routing and API metrics | PASS: both ARM64 images built and local Compose API verified |
-| Docker Hub image tags and push | In progress: publishing `docker.io/akashkush24/bookstore-frontend:v1` and `docker.io/akashkush24/bookstore-backend:v1` |
+| Docker Hub image tags and push | BLOCKED: push to `docker.io/akashkush24/bookstore-backend:v1` returned `insufficient_scope`; authenticate with write access |
 | Kubernetes workloads, services, PVC, probes and limits | PASS: Kind workloads Ready; PVC Bound; probes and resource requests configured |
 | Prometheus backend and cAdvisor scraping | PASS: backend, kube-state-metrics and cAdvisor targets UP |
 | Grafana dashboard and managed alert | PASS: four-panel dashboard and managed rule provisioned; controlled firing verified |
@@ -236,6 +236,9 @@ still needs to be captured after login.
 | Student name and roll number | PASS: included above |
 | Push to fork and open PR | PASS: branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) opened against instructor `main` |
 
-The running Kind cluster currently uses local-only images. The public Docker Hub
-repositories are available; publish the versioned images and roll out the cluster
-with those tags to complete registry verification.
+The running Kind cluster currently uses local-only images. Both public Docker
+Hub repositories are available, but the current Docker CLI credentials do not
+have push scope for `akashkush24/bookstore-backend`. The frontend push was not
+attempted. Authenticate as an account with write access, publish both versioned
+images, then roll out the cluster with those tags to complete registry
+verification.

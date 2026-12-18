@@ -95,7 +95,7 @@ generated at deploy time, rather than storing credentials in YAML.
 
 ```bash
 kubectl config current-context
-export DOCKERHUB_USERNAME='<your-dockerhub-username>'
+export DOCKERHUB_USERNAME='akash'
 export IMAGE_TAG=v1
 export POSTGRES_USER=bookstore
 export POSTGRES_PASSWORD='<strong-database-password>'

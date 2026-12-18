@@ -83,10 +83,8 @@ Expected Docker Hub image references:
 - `docker.io/akashkush24/bookstore-backend:v1`
 
 `scripts/deploy.sh` sets the deployment image from `DOCKERHUB_USERNAME` and
-`IMAGE_TAG`. For local Kind verification, images were built as
-`local/bookstore-backend:v1` and `local/bookstore-frontend:v1` and loaded into
-the node. Registry publication and pull verification are tracked in the
-submission checklist below.
+`IMAGE_TAG`. Initial Kind validation used locally loaded images; the final
+rollout uses the published Docker Hub tags listed above.
 
 ## Kubernetes deployment
 
@@ -218,27 +216,24 @@ target page as [evidence/prometheus-targets.png](evidence/prometheus-targets.png
 Screenshots for the three executed PromQL queries are
 [query 1](evidence/promql-query-1.png), [query 2](evidence/promql-query-2.png),
 and [query 3](evidence/promql-query-3.png).
-The provisioned dashboard and alert API responses are
+The published image tag manifests, including supported architectures, are
+[backend](evidence/dockerhub-backend-v1.json) and
+[frontend](evidence/dockerhub-frontend-v1.json). The provisioned dashboard and alert API responses are
 [here](evidence/grafana-dashboard-api.json) and
 [here](evidence/grafana-alert-rules.json). A Grafana dashboard/alert screenshot
 still needs to be captured after login.
 
 ## Submission checklist
 
-| Requirement | Status at repository preparation |
+| Requirement | Status |
 |---|---|
 | Dockerfiles, Nginx routing and API metrics | PASS: both ARM64 images built and local Compose API verified |
-| Docker Hub image tags and push | BLOCKED: push to `docker.io/akashkush24/bookstore-backend:v1` returned `insufficient_scope`; authenticate with write access |
-| Kubernetes workloads, services, PVC, probes and limits | PASS: Kind workloads Ready; PVC Bound; probes and resource requests configured |
+| Docker Hub image tags and push | PASS: multi-platform `v1` tags published under `akashkush24` |
+| Kubernetes workloads, services, PVC, probes and limits | PASS: Kind workloads Ready with public application images; PVC Bound |
 | Prometheus backend and cAdvisor scraping | PASS: backend, kube-state-metrics and cAdvisor targets UP |
 | Grafana dashboard and managed alert | PASS: four-panel dashboard and managed rule provisioned; controlled firing verified |
 | Genuine evidence/screenshots | PASS: CLI/API outputs, Prometheus query screenshots and bookstore screenshot saved; Grafana screenshots remain |
 | Student name and roll number | PASS: included above |
 | Push to fork and open PR | PASS: branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) opened against instructor `main` |
 
-The running Kind cluster currently uses local-only images. Both public Docker
-Hub repositories are available, but the current Docker CLI credentials do not
-have push scope for `akashkush24/bookstore-backend`. The frontend push was not
-attempted. Authenticate as an account with write access, publish both versioned
-images, then roll out the cluster with those tags to complete registry
-verification.
+Only the Grafana dashboard/alert screenshot remains as manual visual evidence.

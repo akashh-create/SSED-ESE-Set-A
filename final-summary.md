@@ -13,10 +13,14 @@
 - GitHub fork: https://github.com/akashh-create/SSED-ESE-Set-A
 - Existing PR: [atindeRR/SSED-ESE-Set-A#186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) — open; no new PR was created and it was not merged.
 
-The published `v1` images support `linux/amd64` and `linux/arm64`. The Kubernetes
-backend, two frontend replicas, PostgreSQL, Grafana, Prometheus, and
+The published `v1` images support `linux/amd64` and `linux/arm64`. The current
+backend replica, both frontend replicas, PostgreSQL, Grafana, Prometheus, and
 kube-state-metrics were running and Ready in the captured status outputs.
-PostgreSQL's 1Gi PVC was Bound. All four dashboard panels displayed live data:
+PostgreSQL's 1Gi PVC was Bound. The post-demo health check returned
+`{"status":"ok","database":"ok"}`, `/api/demo-error` returned HTTP 404, and all
+four Prometheus targets were UP. One older backend Pod remained Terminating
+after the environment-reset rollout; the replacement replica was Ready and the
+deployment rollout succeeded. All four dashboard panels displayed live data:
 
 | Panel/query | Captured result |
 |---|---:|
@@ -74,3 +78,4 @@ configuration are included in the repository and submission ZIP.
 - The demo order endpoint is a non-persistent example by design.
 - Grafana rule evaluation reached **Firing**; delivery to an external notification receiver was not configured or tested.
 - The API provides `GET /api/books/:id`, but the current frontend has no dedicated book-details control.
+- An older backend Pod remained Terminating after the controlled-demo environment reset; the replacement Pod is Ready and service health is OK.

@@ -7,7 +7,7 @@ SSED (AI316B) Kubernetes deployment and monitoring exercise.
 |---|---|
 | Student name | Akash_24 |
 | University roll number | 202401100300024 |
-| Docker Hub username | `akash` |
+| Docker Hub username | `akashkush24` |
 | GitHub fork | https://github.com/akashh-create/SSED-ESE-Set-A |
 | Instructor repository | https://github.com/atindeRR/SSED-ESE-Set-A |
 | Pull request | [atindeRR/SSED-ESE-Set-A#186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) |
@@ -72,15 +72,15 @@ them; `PUSH_IMAGES=false` builds local ARM64 images without pushing.
 
 ```bash
 docker login
-export DOCKERHUB_USERNAME='akash'
+export DOCKERHUB_USERNAME='akashkush24'
 export IMAGE_TAG=v1
 ./scripts/build-and-push.sh
 ```
 
 Expected Docker Hub image references:
 
-- `docker.io/akash/bookstore-frontend:v1`
-- `docker.io/akash/bookstore-backend:v1`
+- `docker.io/akashkush24/bookstore-frontend:v1`
+- `docker.io/akashkush24/bookstore-backend:v1`
 
 `scripts/deploy.sh` sets the deployment image from `DOCKERHUB_USERNAME` and
 `IMAGE_TAG`. For local Kind verification, images were built as
@@ -95,7 +95,7 @@ generated at deploy time, rather than storing credentials in YAML.
 
 ```bash
 kubectl config current-context
-export DOCKERHUB_USERNAME='akash'
+export DOCKERHUB_USERNAME='akashkush24'
 export IMAGE_TAG=v1
 export POSTGRES_USER=bookstore
 export POSTGRES_PASSWORD='<strong-database-password>'
@@ -228,7 +228,7 @@ still needs to be captured after login.
 | Requirement | Status at repository preparation |
 |---|---|
 | Dockerfiles, Nginx routing and API metrics | PASS: both ARM64 images built and local Compose API verified |
-| Docker Hub image tags and push | BLOCKED: pushing to `docker.io/akash/*` returned `insufficient_scope`; the repositories are not publicly available |
+| Docker Hub image tags and push | In progress: publishing `docker.io/akashkush24/bookstore-frontend:v1` and `docker.io/akashkush24/bookstore-backend:v1` |
 | Kubernetes workloads, services, PVC, probes and limits | PASS: Kind workloads Ready; PVC Bound; probes and resource requests configured |
 | Prometheus backend and cAdvisor scraping | PASS: backend, kube-state-metrics and cAdvisor targets UP |
 | Grafana dashboard and managed alert | PASS: four-panel dashboard and managed rule provisioned; controlled firing verified |
@@ -236,8 +236,6 @@ still needs to be captured after login.
 | Student name and roll number | PASS: included above |
 | Push to fork and open PR | PASS: branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) opened against instructor `main` |
 
-The running Kind cluster currently uses local-only images. Docker Hub rejected
-the image push with `insufficient_scope`, and both `docker.io/akash` repository
-lookups returned 404. Create the public repositories with push permission or
-provide a namespace that can accept the images, then rerun the publishing and
-public-image deployment verification.
+The running Kind cluster currently uses local-only images. The public Docker Hub
+repositories are available; publish the versioned images and roll out the cluster
+with those tags to complete registry verification.

@@ -228,7 +228,7 @@ still needs to be captured after login.
 | Requirement | Status at repository preparation |
 |---|---|
 | Dockerfiles, Nginx routing and API metrics | PASS: both ARM64 images built and local Compose API verified |
-| Docker Hub image tags and push | Manual action: authenticate and publish the versioned images |
+| Docker Hub image tags and push | BLOCKED: pushing to `docker.io/akash/*` returned `insufficient_scope`; the repositories are not publicly available |
 | Kubernetes workloads, services, PVC, probes and limits | PASS: Kind workloads Ready; PVC Bound; probes and resource requests configured |
 | Prometheus backend and cAdvisor scraping | PASS: backend, kube-state-metrics and cAdvisor targets UP |
 | Grafana dashboard and managed alert | PASS: four-panel dashboard and managed rule provisioned; controlled firing verified |
@@ -236,6 +236,8 @@ still needs to be captured after login.
 | Student name and roll number | PASS: included above |
 | Push to fork and open PR | PASS: branch pushed; [PR #186](https://github.com/atindeRR/SSED-ESE-Set-A/pull/186) opened against instructor `main` |
 
-The running Kind cluster currently uses local-only images, not the public Docker
-Hub tags. Registry publication and deployment verification with public images
-remain outstanding.
+The running Kind cluster currently uses local-only images. Docker Hub rejected
+the image push with `insufficient_scope`, and both `docker.io/akash` repository
+lookups returned 404. Create the public repositories with push permission or
+provide a namespace that can accept the images, then rerun the publishing and
+public-image deployment verification.
